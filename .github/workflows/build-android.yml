@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 env:
-  SITE_URL: https://myth765.github.io/Sakura/
+  SITE_URL: https://sakuradating.netlify.app/
 
 jobs:
   build:
