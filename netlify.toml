@@ -1,0 +1,23 @@
+# Sakura: settings Netlify reads automatically.
+# Both Netlify sites read these rules. Each site chooses its own folder to publish
+# in its Netlify settings, so nothing about folders is set here.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), payment=()"
+
+# the service worker must never be cached, or app updates would not show up
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.json"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "no-cache"
